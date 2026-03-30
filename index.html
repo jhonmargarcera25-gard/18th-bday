@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 18th Birthday, Wim! ❤️</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a0000 0%, #2d0000 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Falling Roses */
+        .rose-bg { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            pointer-events: none; 
+            z-index: 1; 
+            overflow: hidden; 
+        }
+
+        .rose-fall { 
+            position: absolute; 
+            font-size: 2rem; 
+            opacity: 0.6; 
+            animation: fall 8s linear infinite; 
+        }
+
+        @keyframes fall { 
+            to { transform: translateY(100vh) rotate(360deg); } 
+        }
+
+        .container { 
+            position: relative; 
+            z-index: 10; 
+            padding: 40px 20px; 
+            max-width: 900px; 
+            margin: 0 auto; 
+        }
+
+        h1 { 
+            text-align: center; 
+            font-size: 3rem; 
+            margin-bottom: 50px; 
+            color: #ffb3c1; 
+            text-shadow: 0 0 20px rgba(255,180,200,0.5); 
+            animation: glow 2s ease-in-out infinite; 
+        }
+
+        @keyframes glow { 
+            0%, 100% { text-shadow: 0 0 20px rgba(255,180,200,0.5); } 
+            50% { text-shadow: 0 0 40px rgba(255,180,200,0.8); } 
+        }
+
+        /* Envelope with 3D Effects */
+        .envelope-container {
+            width: 320px;
+            height: 220px;
+            margin: 60px auto;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-style: preserve-3d;
+        }
+
+        .envelope-container.opened .envelope {
+            transform: rotateX(90deg);
+        }
+
+        .envelope-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #c41e3a 0%, #8B0000 100%);
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+            text-align: center;
+            backface-visibility: hidden;
+            border: 3px solid #ff69b4;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: -40px;
+            width: 100%;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 50px solid #c41e3a;
+            left: 0;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-origin: top center;
+        }
+
+        .envelope-container.opened .envelope-flap {
+            transform: rotateX(-180deg);
+        }
+
+        .envelope-front h2 {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .envelope-front p {
+            font-size: 1rem;
+            color: #ffccdd;
+        }
+
+        /* Modal Background */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 999;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Love Letter */
+        .love-letter {
+            background: linear-gradient(135deg, #fff9e6 0%, #fffaed 100%);
+            width: 100%;
+            max-width: 500px;
+            height: 80vh;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            animation: slideUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 3px solid #ffb3c1;
+            position: relative;
+            padding: 20px;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .letter-header {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(255, 20, 147, 0.3);
+        }
+
+        .letter-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .letter-content {
+            flex: 1;
+            overflow-y: auto;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #333;
+            text-align: justify;
+            padding-right: 10px;
+        }
+
+        .letter-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .letter-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .letter-content::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff69b4, #ff1493);
+            border-radius: 10px;
+        }
+
+        .letter-content::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #ff1493, #c71585);
+        }
+
+        .letter-content p {
+            margin-bottom: 15px;
+        }
+
+        .letter-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 20, 147, 0.8);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 1001;
+        }
+
+        .letter-close:hover {
+            background: #ff1493;
+            transform: rotate(90deg);
+        }
+
+        /* Sections */
+        .section {
+            margin-top: 80px;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #ffb3c1;
+        }
+
+        .section-desc {
+            text-align: center;
+            color: #ddd;
+            margin-bottom: 40px;
+        }
+
+        .roses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .rose-box {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #ffb3c1 0%, #ff69b4 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .rose-box:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.6);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .rose-box.special {
+            grid-column: span 1;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            font-size: 3rem;
+            box-shadow: 0 5px 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .rose-box.special:hover {
+            box-shadow: 0 10px 50px rgba(255, 215, 0, 0.8);
+        }
+
+        /* Gift Box Section */
+        .gift-boxes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .gift-item {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        .gift-box-3d {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-style: preserve-3d;
+        }
+
+        .gift-item.opened .gift-box-3d {
+            transform: rotateY(180deg);
+        }
+
+        .gift-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            backface-visibility: hidden;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+            border: 3px solid #ffb84d;
+            font-size: 3rem;
+        }
+
+        .gift-front::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            border-radius: 15px 0 0 15px;
+        }
+
+        .gift-front::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 25%;
+            background: #ff69b4;
+            border-radius: 3px;
+            opacity: 0.8;
+        }
+
+        .gift-label {
+            position: relative;
+            z-index: 2;
+            font-size: 1.2rem;
+            color: #333;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .gift-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            border-radius: 15px;
+            backface-visibility: hidden;
+            transform: rotateY(180deg);
+            overflow: hidden;
+            border: 3px solid #ff69b4;
+        }
+
+        .gift-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gift-back:hover .gift-image {
+            transform: scale(1.1);
+        }
+
+        .gift-item:hover .gift-front {
+            box-shadow: 0 15px 50px rgba(255, 215, 0, 0.7);
+            transform: translateY(-5px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px 0;
+            color: #ffb3c1;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .envelope-container { width: 280px; height: 180px; }
+            .section h2 { font-size: 1.6rem; }
+            .roses-grid { grid-template-columns: repeat(4, 1fr); }
+            .gift-boxes-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="rose-bg" id="roseBackground"></div>
+
+    <div class="container">
+        <h1>🌹 Happy 18th Birthday, Hearty ko! 🎂</h1>
+
+        <!-- Envelope -->
+        <div class="envelope-container" id="envelope">
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-front">
+                    <h2>💌 A short message</h2>
+                    <p>Pinduta para mabasa mo message ko hearty...</p>
+                </div>
+            </div>
+        </div>
+
+    <audio autoplay loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+        <!-- Modal -->
+        <div class="modal-overlay" id="modal">
+            <div class="love-letter">
+                <button class="letter-close" onclick="closeLetter()">✕</button>
+                <div class="letter-header">
+                    <h3>💕 A Special Birthday Message</h3>
+                    <p>For You, Hearty ko</p>
+                </div>
+                <div class="letter-content">
+                    <p>Hi wim, ebs, baby, lab, hearty,</p>
+                    
+                    <p>First of all I want to greet you because it's your 18th birthday <strong style="color: #ff1493;">happy happy birthday pow! 🎉</strong></p>
+                    
+                    <p>Sorry if may sala ako saimo or what na nahimo ko sorry, aram ko wara man hehe, basta mag enjoy ka lang now kay birthday mo. Yada lang ako para saimo pirme proud ako sa mga achievements mo sa buhay number 1 supporter mo ako hearty. 💪</p>
+                    
+                    <p>Ahmm thankyou hearty ko kay always ka yada para saako pag wara ako masumatan saimo ako nagsusumat, saimo ako nag d-drama haha thankyou so much the best ka! 🥺</p>
+                    
+                    <p>Sana maging successful ka sa buhay, and sana ako lang charech HAHAHA. Sana di ka magbago hearty ko ma college kana <strong style="color: #ff1493;">goodluck sa college era mo</strong> pag may need ka about accads or what yada lang ako hehe. 🎓</p>
+                    
+                    <p>Ingat ka pirme ha kay kung madapa ka</p>
+                    
+                    <p style="text-align: center; font-weight: bold; font-size: 1.2rem; color: #ff1493; margin-top: 30px;">
+                        Happy 18th birthday ulit hearty ko<br>
+                        love ko ikaw ❤️
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 18 Roses -->
+        <div class="section">
+            <h2>🌹 The 18 Roses</h2>
+            <p class="section-desc">Click each rose to celebrate!</p>
+            <div class="roses-grid" id="rosesGrid"></div>
+        </div>
+
+        <!-- Gift Boxes with Images -->
+        <div class="section">
+            <h2>🎁 Special Memories</h2>
+            <p class="section-desc">Click the gift boxes to reveal photos!</p>
+            <div class="gift-boxes-grid" id="giftBoxesGrid"></div>
+        </div>
+
+        <footer>
+            <p>Made with love for Hearty 💕</p>
+            <p>Happy 18th Birthday! May all your dreams come true! 🌹</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create falling roses
+        function createFallingRoses() {
+            const roseBg = document.getElementById('roseBackground');
+            for (let i = 0; i < 20; i++) {
+                const rose = document.createElement('div');
+                rose.className = 'rose-fall';
+                rose.textContent = '🌹';
+                rose.style.left = Math.random() * 100 + '%';
+                rose.style.animationDuration = (Math.random() * 4 + 5) + 's';
+                rose.style.animationDelay = Math.random() * 2 + 's';
+                roseBg.appendChild(rose);
+            }
+        }
+
+        
+
+        // Open/Close Envelope
+        document.getElementById('envelope').addEventListener('click', function() {
+            this.classList.add('opened');
+            document.getElementById('modal').classList.add('active');
+        });
+
+        function closeLetter() {
+            document.getElementById('envelope').classList.remove('opened');
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) closeLetter();
+        });
+
+        // Create 18 Roses
+        function createRoses() {
+            const rosesGrid = document.getElementById('rosesGrid');
+            for (let i = 1; i <= 18; i++) {
+                const roseBox = document.createElement('div');
+                roseBox.className = i === 18 ? 'rose-box special' : 'rose-box';
+                roseBox.textContent = '🌹';
+                roseBox.onclick = function(e) {
+                    e.stopPropagation();
+                    this.style.animation = 'none';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1.2) rotate(360deg)';
+                        this.textContent = i === 18 ? '💛' : '❤️';
+                    }, 10);
+                };
+                rosesGrid.appendChild(roseBox);
+            }
+        }
+
+        // Create Gift Boxes with Images
+        function createGiftBoxes() {
+            const giftBoxesGrid = document.getElementById('giftBoxesGrid');
+            const imageUrls = [
+                'image1.jpg', // Replace with actual image paths or URLs
+                'image2.jpg',
+                'image3.jpg',
+            ];
+
+            imageUrls.forEach((url, index) => {
+                const giftItem = document.createElement('div');
+                giftItem.className = 'gift-item';
+                giftItem.innerHTML = `
+                    <div class="gift-box-3d">
+                        <div class="gift-front">
+                            <span class="gift-label">🎁</span>
+                        </div>
+                        <div class="gift-back">
+                            <img src="${url}" alt="Memory ${index + 1}" class="gift-image">
+                        </div>
+                    </div>
+                `;
+                giftItem.onclick = function() {
+                    this.classList.toggle('opened');
+                };
+                giftBoxesGrid.appendChild(giftItem);
+            });
+        }
+
+        // Initialize
+        createFallingRoses();
+        createRoses();
+        createGiftBoxes();
+    </script>
+</body>
+</html>
